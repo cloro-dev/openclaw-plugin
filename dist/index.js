@@ -60,12 +60,17 @@ const ASSISTANT_PROVIDERS = [
     tool: "cloro_bing_aimode",
     path: "/v1/monitor/bing/aimode",
     description: "Ask Bing AI Mode a prompt via cloro and get the parsed answer with cited sources and citation pills. Use for AI-visibility monitoring of Bing AI Mode answers, brand mentions, and citations. The prompt can have a maximum of 3,500 characters after URL encoding, fewer for non-Latin scripts."
+  },
+  {
+    tool: "cloro_meta_ai",
+    path: "/v1/monitor/meta-ai",
+    description: "Ask Meta AI a prompt via cloro and get the parsed answer with cited sources and citation pills. Use for AI-visibility monitoring of Meta AI answers, brand mentions, and citations. The prompt can have a maximum of 10,000 characters. Not available in CN and RU. Meta AI gives no answer to some product prompts (for example 'best X'); those calls fail, and a retry does not help."
   }
 ];
 var index_default = definePluginEntry({
   id: "cloro",
   name: "cloro",
-  description: "Monitor how AI assistants and Google answer any prompt: real ChatGPT, Gemini, Google AI Mode, Bing AI Mode, Google Search, Bing Search, and Google News responses with parsed text and cited sources.",
+  description: "Monitor how AI assistants and Google answer any prompt: real ChatGPT, Gemini, Google AI Mode, Bing AI Mode, Meta AI, Google Search, Bing Search, and Google News responses with parsed text and cited sources.",
   register(api) {
     const cfg = api.pluginConfig ?? {};
     const defaultCountry = cfg.defaultCountry ?? DEFAULT_COUNTRY;
@@ -98,8 +103,8 @@ var index_default = definePluginEntry({
           const country = params.country ?? defaultCountry;
           const body = {
             prompt: params.prompt,
-            // The Bing endpoints accept only upper-case country codes.
-            country: provider.tool === "cloro_bing_aimode" ? country.toUpperCase() : country
+            // The Bing AI Mode and Meta AI endpoints accept only upper-case country codes.
+            country: provider.tool === "cloro_bing_aimode" || provider.tool === "cloro_meta_ai" ? country.toUpperCase() : country
           };
           if (params.state) body.state = params.state;
           return toToolResult(await cloroRequest(cfg, provider.path, body));
