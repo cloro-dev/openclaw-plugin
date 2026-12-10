@@ -12,7 +12,7 @@
     "brand-monitoring",
     "serp"
   ],
-  "homepage": "https://cloro.dev",
+  "homepage": "https://cloro.com",
   "scripts": {
     "build": "esbuild index.ts --format=esm --target=node20 --outfile=dist/index.js"
   },
