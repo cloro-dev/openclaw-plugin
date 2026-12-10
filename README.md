@@ -2,9 +2,9 @@
 
 [![cloro](https://img.shields.io/badge/Powered%20by-cloro-blue?style=for-the-badge)](https://cloro.dev/)
 
-The cloro plugin for [OpenClaw](https://openclaw.ai) lets your OpenClaw agent see what AI assistants and Google actually answer. It adds eight tools backed by the [cloro API](https://cloro.dev/docs/) that submit prompts to the real ChatGPT, Gemini, Google AI Mode, Bing AI Mode, and Meta AI interfaces, and to Google Search, Bing Search, and Google News. The tools return parsed responses with cited sources as structured JSON.
+The cloro plugin for [OpenClaw](https://openclaw.ai) lets your OpenClaw agent see what AI assistants and Google answer. It adds eight tools backed by the [cloro API](https://cloro.dev/docs/) that submit prompts to the real ChatGPT, Gemini, Google AI Mode, Bing AI Mode, and Meta AI interfaces, and to Google Search, Bing Search, and Google News. The tools return parsed responses with cited sources as structured JSON.
 
-Typical uses: AI-visibility and brand monitoring ("does ChatGPT recommend us?"), checking which sources AI assistants cite for a query, tracking Google AI Overviews, rank tracking, and news monitoring — all from a chat with your agent.
+Typical uses: AI-visibility and brand monitoring ("does ChatGPT recommend us?"), checking which sources AI assistants cite for a query, tracking Google AI Overviews, rank tracking, and news monitoring. You run all of them from a chat with your agent.
 
 ## Tools
 
@@ -23,7 +23,7 @@ Sync monitor requests carry a +2 credit surcharge on top of the base cost. See t
 
 ## Installation
 
-You need a cloro API key — sign up at [dashboard.cloro.dev](https://dashboard.cloro.dev) to get one with free credits included.
+You need a cloro API key. Sign up at [dashboard.cloro.dev](https://dashboard.cloro.dev) to get one with free credits included.
 
 Install the plugin straight from GitHub:
 
@@ -83,7 +83,7 @@ Once enabled, just ask your agent. Examples:
 - "Compare how ChatGPT and Gemini answer 'best CRM for startups'. Which sources do they cite?"
 - "Pull the latest Google News articles about our brand in Germany."
 
-Each tool returns the parsed cloro result as JSON — response text, sources with URLs and titles, and provider-specific extras — so the agent can quote, compare, and summarize directly.
+Each tool returns the parsed cloro result as JSON (response text, sources with URLs and titles, and provider-specific extras), so the agent can quote, compare, and summarize directly.
 
 ### Tool parameters
 
@@ -115,11 +115,11 @@ For `cloro_meta_ai`, the prompt can have a maximum of 10,000 characters. Meta AI
 
 ### Why not use the agent's built-in web search?
 
-Built-in web search returns links. These tools return what AI assistants actually *answer*: the exact response text a real user sees in ChatGPT, Gemini, Google AI Mode, Bing AI Mode, or Meta AI, with the sources each assistant cited. That is the data you need for AI-visibility and brand monitoring, and it isn't available from a search API.
+Built-in web search returns links. These tools return what AI assistants *answer*: the exact response text a real user sees in ChatGPT, Gemini, Google AI Mode, Bing AI Mode, or Meta AI, with the sources each assistant cited. That is the data you need for AI-visibility and brand monitoring, and it isn't available from a search API.
 
 ### How long do requests take?
 
-Monitor requests drive real provider sessions, so they take noticeably longer than a plain HTTP API — often tens of seconds. The plugin's default timeout is 300 seconds; raise `timeoutSeconds` if needed. cloro retries failures internally.
+Monitor requests drive real provider sessions, so they take noticeably longer than a plain HTTP API, often tens of seconds. The plugin's default timeout is 300 seconds; raise `timeoutSeconds` if needed. cloro retries failures internally.
 
 ### What about Perplexity, Microsoft Copilot and Grok?
 
@@ -131,7 +131,7 @@ Grok is discontinued: grok.com now shows a sign-up wall to logged-out visitors, 
 
 ### How is this different from running the cloro API directly?
 
-Nothing is hidden — the plugin is a thin client over `POST https://api.cloro.dev/v1/monitor/*`. It exists so OpenClaw agents can call cloro as first-class tools with typed parameters instead of hand-writing HTTP requests. For batch workloads, use the [async API](https://cloro.dev/docs/guides/making-requests) directly.
+Nothing is hidden: the plugin is a thin client over `POST https://api.cloro.dev/v1/monitor/*`. It exists so OpenClaw agents can call cloro as first-class tools with typed parameters instead of hand-writing HTTP requests. For batch workloads, use the [async API](https://cloro.dev/docs/guides/making-requests) directly.
 
 ## Learn more
 
