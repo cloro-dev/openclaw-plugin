@@ -22,7 +22,7 @@ async function cloroRequest(
     throw new Error(
       "cloro API key missing. Set the CLORO_API_KEY environment variable or " +
         '"plugins.entries.cloro.config.apiKey" in openclaw.json. ' +
-        "Get a key at https://dashboard.cloro.dev.",
+        "Get a key at https://dashboard.cloro.com.",
     );
   }
   const controller = new AbortController();

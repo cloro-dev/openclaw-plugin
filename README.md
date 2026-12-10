@@ -1,8 +1,8 @@
 # cloro plugin for OpenClaw
 
-[![cloro](https://img.shields.io/badge/Powered%20by-cloro-blue?style=for-the-badge)](https://cloro.dev/)
+[![cloro](https://img.shields.io/badge/Powered%20by-cloro-blue?style=for-the-badge)](https://cloro.com/)
 
-The cloro plugin for [OpenClaw](https://openclaw.ai) lets your OpenClaw agent see what AI assistants and Google answer. It adds eight tools backed by the [cloro API](https://cloro.dev/docs/) that submit prompts to the real ChatGPT, Gemini, Google AI Mode, Bing AI Mode, and Meta AI interfaces, and to Google Search, Bing Search, and Google News. The tools return parsed responses with cited sources as structured JSON.
+The cloro plugin for [OpenClaw](https://openclaw.ai) lets your OpenClaw agent see what AI assistants and Google answer. It adds eight tools backed by the [cloro API](https://cloro.com/docs/) that submit prompts to the real ChatGPT, Gemini, Google AI Mode, Bing AI Mode, and Meta AI interfaces, and to Google Search, Bing Search, and Google News. The tools return parsed responses with cited sources as structured JSON.
 
 Typical uses: AI-visibility and brand monitoring ("does ChatGPT recommend us?"), checking which sources AI assistants cite for a query, tracking Google AI Overviews, rank tracking, and news monitoring. You run all of them from a chat with your agent.
 
@@ -19,11 +19,11 @@ Typical uses: AI-visibility and brand monitoring ("does ChatGPT recommend us?"),
 | `cloro_bing` | Bing Search: organic results and ads, optional AI Overview (+2) | 3 credits |
 | `cloro_google_news` | Google News articles with titles, snippets, sources, and dates | 3 credits |
 
-Sync monitor requests carry a +2 credit surcharge on top of the base cost. See the [providers guide](https://cloro.dev/docs/guides/providers) for full, current pricing, including feature add-ons like US state targeting (+2 credits) and extra Google pages (+2 credits per page).
+Sync monitor requests carry a +2 credit surcharge on top of the base cost. See the [providers guide](https://cloro.com/docs/guides/providers) for full, current pricing, including feature add-ons like US state targeting (+2 credits) and extra Google pages (+2 credits per page).
 
 ## Installation
 
-You need a cloro API key. Sign up at [dashboard.cloro.dev](https://dashboard.cloro.dev) to get one with free credits included.
+You need a cloro API key. Sign up at [dashboard.cloro.com](https://dashboard.cloro.com) to get one with free credits included.
 
 Install the plugin straight from GitHub:
 
@@ -95,7 +95,7 @@ The assistant tools `cloro_chatgpt`, `cloro_gemini`, `cloro_bing_aimode`, and `c
 | `country` | ISO 3166-1 alpha-2 country code for a localized response | `defaultCountry` |
 | `state` | US state code (e.g. `CA`, `TX`) for state-level geo-targeting (+2 credits) | – |
 
-`cloro_chatgpt` also accepts `prompt` as an array of up to 5 prompts for a [multi-turn conversation](https://cloro.dev/docs/api-reference/endpoint/monitor-chatgpt#multi-turn-conversations). The result is then an array with one response for each prompt. Each prompt after the first costs +1 credit.
+`cloro_chatgpt` also accepts `prompt` as an array of up to 5 prompts for a [multi-turn conversation](https://cloro.com/docs/api-reference/endpoint/monitor-chatgpt#multi-turn-conversations). The result is then an array with one response for each prompt. Each prompt after the first costs +1 credit.
 
 For `cloro_bing_aimode`, the prompt can have a maximum of 3,500 characters after URL encoding (fewer for non-Latin scripts).
 
@@ -131,13 +131,13 @@ Grok is discontinued: grok.com now shows a sign-up wall to logged-out visitors, 
 
 ### How is this different from running the cloro API directly?
 
-Nothing is hidden: the plugin is a thin client over `POST https://api.cloro.dev/v1/monitor/*`. It exists so OpenClaw agents can call cloro as first-class tools with typed parameters instead of hand-writing HTTP requests. For batch workloads, use the [async API](https://cloro.dev/docs/guides/making-requests) directly.
+Nothing is hidden: the plugin is a thin client over `POST https://api.cloro.dev/v1/monitor/*`. It exists so OpenClaw agents can call cloro as first-class tools with typed parameters instead of hand-writing HTTP requests. For batch workloads, use the [async API](https://cloro.com/docs/guides/making-requests) directly.
 
 ## Learn more
 
-- **API documentation:** [cloro.dev/docs](https://cloro.dev/docs/)
-- **OpenClaw integration guide:** [cloro.dev/docs/integrations/openclaw](https://cloro.dev/docs/integrations/openclaw)
-- **Provider pricing:** [cloro.dev/docs/guides/providers](https://cloro.dev/docs/guides/providers)
+- **API documentation:** [cloro.com/docs](https://cloro.com/docs/)
+- **OpenClaw integration guide:** [cloro.com/docs/integrations/openclaw](https://cloro.com/docs/integrations/openclaw)
+- **Provider pricing:** [cloro.com/docs/guides/providers](https://cloro.com/docs/guides/providers)
 
 ## Contact us
 

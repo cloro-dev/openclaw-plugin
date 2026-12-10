@@ -16,7 +16,7 @@
     "apiKey": {
       "label": "cloro API key",
       "sensitive": true,
-      "help": "Falls back to the CLORO_API_KEY environment variable. Get a key at https://dashboard.cloro.dev."
+      "help": "Falls back to the CLORO_API_KEY environment variable. Get a key at https://dashboard.cloro.com."
     }
   },
   "skills": ["./skills"],
@@ -41,7 +41,7 @@
     "properties": {
       "apiKey": {
         "type": "string",
-        "description": "cloro API key. Falls back to the CLORO_API_KEY environment variable. Get one at https://dashboard.cloro.dev."
+        "description": "cloro API key. Falls back to the CLORO_API_KEY environment variable. Get one at https://dashboard.cloro.com."
       },
       "baseUrl": {
         "type": "string",
