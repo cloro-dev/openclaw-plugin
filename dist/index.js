@@ -152,11 +152,18 @@ var index_default = definePluginEntry({
           })
         ),
         device: Type.Optional(
-          Type.String({ description: "Device type: 'desktop' (default) or 'mobile'" })
+          Type.String({
+            description: "Device type: 'desktop' (default), 'mobile', 'ios' (Safari on iPhone) or 'android' (Chrome on Android)"
+          })
         ),
         pages: Type.Optional(
           Type.Number({
-            description: "Number of result pages to fetch, 1-10 (default 1; +2 credits per extra page)"
+            description: "Number of result pages to fetch (default 1; +2 credits per extra page). 1-3 without infiniteScroll: Google asks for sign-in on page 4 and later, so a request past result 30 returns a 400. Up to 10 with infiniteScroll on a phone."
+          })
+        ),
+        infiniteScroll: Type.Optional(
+          Type.Boolean({
+            description: "Phones only: set device to 'mobile', 'ios' or 'android' ('desktop' returns a 400). Loads pages 2 to `pages` below page 1, as Google's phone page does when you press \"More search results\", and returns them as one page. This is the only way to get results past page 3. Every result has page 1 and position counts on from 1. Same cost as the same number of pages."
           })
         ),
         aiOverview: Type.Optional(
@@ -173,6 +180,7 @@ var index_default = definePluginEntry({
         if (params.location) body.location = params.location;
         if (params.device) body.device = params.device;
         if (params.pages) body.pages = params.pages;
+        if (params.infiniteScroll) body.infiniteScroll = true;
         if (params.aiOverview) body.include = { aioverview: { markdown: true } };
         return toToolResult(await cloroRequest(cfg, "/v1/monitor/google", body));
       }
