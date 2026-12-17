@@ -103,7 +103,7 @@ For `cloro_meta_ai`, the prompt can have a maximum of 10,000 characters. Meta AI
 
 `cloro_aimode` accepts `prompt`, `country`, and an optional Google canonical `location` (e.g. `Austin,Texas,United States`).
 
-`cloro_google` accepts `query`, `country`, `location`, `device` (`desktop`/`mobile`), `pages` (1–10), and `aiOverview` (include Google's AI Overview as markdown with sources, +2 credits).
+`cloro_google` accepts `query`, `country`, `location`, `device` (`desktop`, `mobile`, `ios` or `android`), `pages`, `infiniteScroll`, and `aiOverview` (include Google's AI Overview as markdown with sources, +2 credits). `pages` is 1–3: Google asks for sign-in on page 4 and later, so a request past result 30 returns a 400. To get up to 10 pages, set `device` to a phone and `infiniteScroll` to `true`. The response is then one page: every result has `page` 1, and `position` counts on from 1. The cost is the same as for the same number of `pages`.
 
 `cloro_bing` accepts `query`, `country`, `pages` (1–10, +2 credits per extra page), `first` (the result to start at; no AI Overview when it is more than 1), and `aiOverview` (include Bing's AI Overview, the AI summary at the top of the results page, as markdown with sources, +2 credits). The country sets the Bing market. Bing Search is not available in CN, KR and RU. The query can have a maximum of 3,500 characters after URL encoding (fewer for non-Latin scripts).
 
