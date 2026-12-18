@@ -23,7 +23,7 @@ These tools query live provider sessions; they are for observing what providers 
 ## Guidance
 
 - **Calls are slow.** Each call drives a real browser session and can take minutes. Don't retry a call that hasn't failed, and prefer one well-formed prompt over many variations.
-- **Calls cost credits.** Base costs range from 3 to 5 credits per call; sync requests carry a +2 surcharge, and options like `aiOverview`, `state` targeting, and extra `pages` add +2 each. Don't fan out across all providers unless the user asked for a comparison.
+- **Calls cost credits.** Base costs range from 3 to 5 credits per call, and options like `aiOverview`, `state` targeting, and extra `pages` add +2 each. Don't fan out across all providers unless the user asked for a comparison.
 - **Localize deliberately.** `country` defaults to the configured `defaultCountry`. Set it explicitly when the user names a market. `state` (US only) targets a US state on the assistant tools; `location` targets a canonical Google location on `cloro_google` and `cloro_aimode`.
 - **Cite from the response.** Answers include the sources the provider itself cited — use those when reporting which domains an assistant references, rather than inferring.
 
